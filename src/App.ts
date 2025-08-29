@@ -40,3 +40,9 @@ async function fetchItems() {
 fetchItems();
 // console.log("hello");
 // console.log(characters);
+
+let root = document.getElementById("root") as HTMLElement 
+function noCharacterData(rootElement: HTMLElement, message:string):void{
+rootElement.innerHTML = message;
+}
+noCharacterData(root," there are no characters to display");

@@ -44,3 +44,8 @@ function fetchItems() {
 fetchItems();
 // console.log("hello");
 // console.log(characters);
+let root = document.getElementById("root");
+function noCharacterData(rootElement, message) {
+    rootElement.innerHTML = message;
+}
+noCharacterData(root, " there are no characters to display");
