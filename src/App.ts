@@ -1,22 +1,42 @@
-//import axios from "axios";
+// //import axios from "axios";
 
-// const axios = require("axios");
+// // const axios = require("axios");
 
-fetch("http://localhost:3000/items")
-  .then(function (response) {
-    // handle success
-    console.log(response);
-  })
-  .catch(function (error) {
-    // handle error
-    console.log(error);
-  });
 
-  // Want to use async/await? Add the `async` keyword to your outer function/method.
-// async function getUser() {
-//   try {
-//     const response = await axios.get('/user?ID=12345');
-//     console.log(response);
-//   } catch (error) {
-//     console.error(error);
-//   }
+//  let characters: any[];
+// fetch("http://localhost:3000/items")
+//   .then(function (response) {
+//     // handle success
+//     //console.log(response);
+//     characters = response;
+//   })
+
+//   .catch(function (error) {
+//     // handle error
+//     console.log(error);
+//   });
+//   fetch();
+//   console.log([2]);
+
+
+
+
+
+  // @ts-ignore
+// import axios from "https://cdn.jsdelivr.net/npm/axios@1.6.7/+esm"
+let characters: any[] = [];
+async function fetchItems() {
+  try {
+    const response = await fetch("http://localhost:3000/items");
+    const data = await response.json();
+    // console.log(data); // This is the actual data
+    characters =await data;
+    console.log(characters[5]);
+  } catch (error) {
+    console.log("Error:", error);
+  }
+}
+// Calling the function
+fetchItems();
+// console.log("hello");
+// console.log(characters);
